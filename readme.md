@@ -22,41 +22,11 @@ graph TD
 2. **Node B (Depth Estimator)**: Written in Python. Subscribes to the RGB stream, passes each frame through the monocular metric depth network, and publishes the predicted metric depth map (in float32 meters, encoding `32FC1`) to `/camera/depth/image_raw`. It runs within a dedicated Python virtual environment (`env`) to load PyTorch and Hugging Face dependencies.
 3. **Node C (Pseudo SLAM)**: Written in C++. Synchronizes the RGB and depth images using `message_filters::sync_policies::ApproximateTime`. It wraps the compiled C++ **ORB-SLAM2** SLAM engine. The node passes the synchronized RGB and depth matrices to the tracking engine, which maintains the Covisibility Graph, performs keyframe management, conducts loop closures using DBoW2, and optimizes camera poses using Local Bundle Adjustment (BA). It publishes the trajectory (`/camera/path`), TF transforms, and the reconstructed 3D map points (`/camera/map_points`).
 
----
+## 2. Mathematical Derivations & Detailed Formulation
 
-## 2. Mathematical Derivation
+For the detailed mathematical formulations, coordinate system transformations (Computer Vision to ROS coordinate conventions), 3D back-projection equations, and Frame-to-Frame Motion Estimation (PnP Tracking) derivation, please refer to the compiled project report:
 
-### 2.1. 3D Back-Projection (2D to 3D)
-Given a pixel coordinate $\mathbf{p} = (u, v)^T$ in the image and its corresponding predicted metric depth value $Z$ from the depth map, we compute its 3D coordinate $\mathbf{P} = (X, Y, Z)^T$ in the camera coordinate frame using the camera intrinsic parameters:
-- Focal lengths: $f_x, f_y$
-- Principal point (optical center): $c_x, c_y$
-
-The projection equations of a pinhole camera model are:
-$$u = f_x \frac{X}{Z} + c_x$$
-$$v = f_y \frac{Y}{Z} + c_y$$
-
-Inverting these equations yields the 3D position of the point in the camera frame:
-$$X = \frac{(u - c_x) \cdot Z}{f_x}$$
-$$Y = \frac{(v - c_y) \cdot Z}{f_y}$$
-$$Z = Z$$
-
-For the TUM RGB-D `fr1/desk` dataset, the intrinsic matrix $K$ is:
-$$K = \begin{bmatrix} 517.3 & 0 & 318.6 \\ 0 & 516.5 & 255.3 \\ 0 & 0 & 1 \end{bmatrix}$$
-
-### 2.2. Frame-to-Frame Motion Estimation (PnP Tracking)
-To track the camera pose from frame $k-1$ to frame $k$, we match a set of 2D keypoints $\mathbf{p}^k_i$ in the current frame to 2D keypoints $\mathbf{p}^{k-1}_i$ in the previous frame.
-Using the previous frame's depth map, we back-project these keypoints to 3D coordinates in the previous camera frame, yielding a set of 3D points $\mathbf{P}^{k-1}_i$.
-
-We then solve for the camera rotation matrix $R_{k, k-1}$ and translation vector $t_{k, k-1}$ that align the 3D points in the previous frame with the 2D keypoint observations in the current frame by minimizing the reprojection error:
-$$\min_{R, t} \sum_{i} \left\| \mathbf{p}^k_i - \pi\left( R_{k, k-1} \mathbf{P}^{k-1}_i + t_{k, k-1} \right) \right\|^2$$
-
-where $\pi(\mathbf{P})$ is the camera projection function:
-$$\pi\left( \begin{bmatrix} X \\ Y \\ Z \end{bmatrix} \right) = \begin{bmatrix} f_x \frac{X}{Z} + c_x \\ f_y \frac{Y}{Z} + c_y \end{bmatrix}$$
-
-We solve this non-linear optimization problem using **RANSAC PnP** to filter out false feature matches (outliers).
-
-The global camera pose $T_k \in SE(3)$ at frame $k$ is updated iteratively:
-$$T_k = T_{k-1} \cdot \begin{bmatrix} R_{k, k-1} & t_{k, k-1} \\ \mathbf{0}^T & 1 \end{bmatrix}^{-1}$$
+📄 **[ORB_SLAM.pdf](./ORB_SLAM.pdf)**
 
 ---
 
