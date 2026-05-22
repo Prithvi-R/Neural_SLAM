@@ -1,0 +1,70 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# Camera Calibration Parameters (TUM Freiburg 1)
+#--------------------------------------------------------------------------------------------
+
+# Camera intrinsic and distortion parameters
+Camera.fx: 517.306408
+Camera.fy: 516.469218
+Camera.cx: 318.643040
+Camera.cy: 255.313989
+
+Camera.k1: -0.2624
+Camera.k2: 0.9025
+Camera.p1: 0.0026
+Camera.p2: 0.0012
+Camera.k3: -1.0991
+
+Camera.width: 640
+Camera.height: 480
+
+# Camera frames per second 
+Camera.fps: 30.0
+
+# Color order of images (0: BGR, 1: RGB. CvBridge outputs BGR8 by default, but we convert it or configure ORB-SLAM2)
+# We read OpenCV images as BGR, so if we specify BGR, ORB-SLAM2 will convert it appropriately.
+Camera.RGB: 1
+
+# Close/Far threshold for depth points (in meters). Points with depth < 40 times baseline are considered close.
+# For monocular pseudo depth, a threshold of 4.0 meters is reasonable.
+Camera.DepthMapFactor: 1.0
+Camera.depthSumScale: 1.0
+
+#--------------------------------------------------------------------------------------------
+# Stereo/RGB-D Calibration Parameters (using dummy baseline for metric depth calculation)
+#--------------------------------------------------------------------------------------------
+Camera.bf: 40.0
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+
+# ORB Extractor: Number of features per image
+ORBextractor.nFeatures: 1000
+
+# ORB Extractor: Scale factor between levels in the scale pyramid 	
+ORBextractor.scaleFactor: 1.2
+
+# ORB Extractor: Number of levels in the scale pyramid	
+ORBextractor.nLevels: 8
+
+# ORB Extractor: Fast threshold
+# Image is divided in a grid. At each cell FAST are extracted imposed a minimum response.
+# First threshold is tried. If no corners are detected, a lower threshold is tried.
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3
+Viewer.ViewpointX: 0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500

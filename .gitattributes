@@ -1,0 +1,25 @@
+# Enforce LF (Linux/Unix) line endings for scripts and code files
+# This prevents Windows carriage returns (\r) from breaking bash scripts and ROS nodes on Linux
+
+# Set default line ending behavior
+* text=auto
+
+# Enforce LF line endings for shell scripts and python scripts
+*.sh text eol=lf
+*.py text eol=lf
+
+# Enforce LF for C++ source files
+*.cpp text eol=lf
+*.h text eol=lf
+*.hpp text eol=lf
+
+# Enforce LF for configuration files
+*.yaml text eol=lf
+*.xml text eol=lf
+CMakeLists.txt text eol=lf
+*.conf text eol=lf
+*.rviz text eol=lf
+*.cfg text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+*.md text eol=lf
