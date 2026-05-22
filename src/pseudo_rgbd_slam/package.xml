@@ -4,7 +4,7 @@
   <name>pseudo_rgbd_slam</name>
   <version>0.0.0</version>
   <description>Pseudo RGB-D SLAM ROS2 pipeline using ORB-SLAM2 and metric depth estimation</description>
-  <maintainer email="atomic@todo.todo">atomic</maintainer>
+  <maintainer email="rprithvi939@gmail.com">atomic</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
